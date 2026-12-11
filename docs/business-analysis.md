@@ -1,53 +1,73 @@
-# Business analysis
+# Business analysis brief
 
-An overview of the business context of Agromelio, with a retrospective assessment of potential use cases and commercial viability.
+**Scope:** agricultural field monitoring and planning  
+**Basis:** the publicly available software repositories linked in the [project overview](../README.md). The user scenarios, requirements and validation measures below are a retrospective analysis prepared for this portfolio, not a reconstruction of internal project documents.
 
-## Users and needs
+## 1. Users and business needs
 
-| User group | Main need |
+| User | Typical task | Need |
+| --- | --- | --- |
+| Farm operator | Review field records before scheduling work | A single point of access to field information |
+| Agronomist | Review field location and weather conditions | Relevant spatial and meteorological data |
+| Agricultural enterprise manager | Coordinate work across multiple fields | A consolidated view of the fields under management |
+
+## 2. Problem and product fit
+
+A typical planning task may involve consulting field records, locating the relevant area on a map and checking the weather. If those steps require several separate tools, staff must spend additional time retrieving and reconciling information.
+
+| Business need | Documented software component | Expected benefit to validate |
+| --- | --- | --- |
+| Locate agricultural fields | [Web interface and map](https://github.com/citec-spbu/agro-agromelio-frontend) | Less time locating field information |
+| Review field records | [Field service](https://github.com/citec-spbu/agro-fields-service) | More consistent access to field data |
+| Consider weather conditions | [Meteorological service](https://github.com/citec-spbu/agro-meteo-service) | Better-informed planning |
+| Identify and manage users | [Authentication](https://github.com/citec-spbu/agro-auth-service) and [profiles](https://github.com/citec-spbu/agro-profiles-service) | Appropriate access to application functions |
+
+The presence of these components does not establish that the expected benefits have been achieved.
+
+## 3. Sample functional requirements
+
+The following examples translate user needs into testable requirements. They are proposed requirements, not verified specifications of the original application.
+
+| ID | User need | Proposed requirement | Acceptance criteria |
+| --- | --- | --- | --- |
+| FR-01 | Locate a field | Display a registered field on the map. | Selecting a field opens its corresponding location; an unavailable location is clearly indicated. |
+| FR-02 | Review field information | Display the record associated with a selected field. | The displayed record corresponds to the selected field; an unavailable record produces a clear message. |
+| FR-03 | Check weather | Display weather information relevant to a field. | The location and timestamp are shown; missing or outdated data are distinguishable from current observations. |
+| FR-04 | Access an account | Require authentication for protected functions. | A valid account can access authorized functions; an unauthenticated request is rejected. |
+
+A representative workflow for validation is selecting a field, reviewing its record, checking weather information and deciding whether further planning information is required. The application is treated as a decision-support tool, not a substitute for agronomic judgment.
+
+## 4. Market assessment
+
+A comparative review of precision agriculture software would examine field mapping, weather data, ease of use, interoperability and total cost of adoption.
+
+The first question is whether combining these functions reduces friction in a real planning task. Feature counts alone would not demonstrate that the platform is preferable to existing tools.
+
+A commercial assessment would also need evidence of recurring demand, willingness to pay and ongoing support costs. No pricing, revenue estimates or internal commercialization plans are included.
+
+## 5. Product validation
+
+A small usability study could compare a field-planning task performed with existing tools against the same task performed using the platform. Both groups would work with equivalent, non-sensitive sample data.
+
+| Measure | Calculation or method |
 | --- | --- |
-| Small and medium farms | A practical way to monitor fields without maintaining separate data systems |
-| Large agricultural enterprises | A consolidated view of multiple fields |
-| Agronomists | Access to field records and weather data when planning agricultural work |
-| Research institutions | Access to structured agricultural and spatial data |
+| Task completion rate | Successfully completed tasks / attempted tasks |
+| Task duration | Median time to complete the defined workflow |
+| Data completeness | Fields with all required records / fields reviewed |
+| Record accuracy | Correctly identified records / records checked |
+| User-reported usefulness | Post-task rating and qualitative feedback |
 
-## Problem and product fit
+Measurements should be taken against a defined baseline. Success thresholds should be agreed before testing; no baseline values or measured results are available for this portfolio analysis.
 
-Field records, maps and weather information are often kept in separate tools. Bringing these sources together can reduce the time spent searching for information and help users plan their work.
+## 6. Risks and open questions
 
-| Problem | Relevant product capability |
+| Risk or question | Proposed validation |
 | --- | --- |
-| Fragmented field information | Centralized field records |
-| Difficulty monitoring large areas | Interactive field map |
-| Weather-dependent operations | Access to meteorological data |
-| Multiple users working with field data | User profiles and authentication |
+| Missing or outdated weather information | Test unavailable and stale-data scenarios |
+| Incomplete or inconsistent field records | Check required fields and sample record consistency |
+| Different workflows across farm sizes | Interview representative users and compare task needs |
+| Access to another user's field records | Test authorization boundaries using synthetic accounts |
 
-The linked software repositories document the technical components. The business benefits above are expected benefits, not measured outcomes.
+## Scope note
 
-## Market and competitive landscape
-
-Relevant products in the precision agriculture market include John Deere Operations Center, Climate FieldView and OneSoil. They provide useful reference points for assessing Agromelio against established alternatives.
-
-A comparative assessment would focus on field mapping, weather data, ease of use, integration with existing workflows and cost of adoption. No comparative product scores are claimed without testing.
-
-## Commercial considerations
-
-A possible customer is an agricultural enterprise that needs a common workspace for field information. A subscription model could be evaluated against the cost of deployment, ongoing support and the value delivered to customers.
-
-Before commercial rollout, it would be necessary to establish whether customers have a sufficiently frequent need for the product and whether it improves their existing workflows. This is a proposed assessment, not a statement of the team's internal commercial plans.
-
-## Suggested validation metrics
-
-| Metric | Measurement |
-| --- | --- |
-| Time spent retrieving field information | Minutes per task, before and after adoption |
-| Data coverage | Share of monitored fields with complete records |
-| User adoption | Share of pilot users returning to the platform |
-| Operational usefulness | Share of planning tasks completed using the platform |
-| Willingness to pay | Conversion from a trial to a paid subscription |
-
-These metrics are proposed for future validation. No pilot results, financial forecasts or individual performance claims are included.
-
----
-
-This document is a retrospective portfolio analysis. It distinguishes the documented product components from proposed business assessments and does not reproduce internal project documentation.
+The publicly available repositories establish the software context. The analysis above illustrates a requirements and product-validation approach; it does not disclose internal records or claim individual implementation work, customer results, completed testing or commercial performance.
