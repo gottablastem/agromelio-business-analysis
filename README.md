@@ -1,53 +1,60 @@
-# agromelio-business-analysis
-Business Analysis Case Study — Precision Agriculture Platform
-Agromelio — Precision Agriculture Platform
+# Agromelio — Digital Twin for Precision Agriculture
 
-Business Analysis | AgriTech | GIS
+**Business Analysis · AgriTech · GIS · Digital Transformation**
 
-About the project
+## Project overview
 
-Agromelio is a precision agriculture project developed by a multidisciplinary student team at Saint Petersburg State University.
+Agromelio is a multidisciplinary student project at Saint Petersburg State University, focused on applying geospatial technologies and data analytics to agricultural field management.
 
-The platform is designed to simplify agricultural field management by bringing geospatial, meteorological and agricultural data into a single digital environment.
+The platform brings together agricultural, meteorological and spatial data within a unified web environment to support operational planning and decision-making.
 
-My role
+| Project profile | |
+| --- | --- |
+| Role | Analyst (Business Analysis) |
+| Organization | Saint Petersburg State University |
+| Industry | AgriTech |
+| Product | Geospatial analytics platform |
+| Project type | Cross-functional software development |
+| Focus | Business and product analysis |
 
-Analyst — Project Team
+## Business challenge
 
-My role within the project was focused on the business and analytical aspects of the product, working alongside software developers and project management specialists.
+Agricultural enterprises often work with fragmented data, limited visibility into field conditions and difficulties in resource planning.
 
-The analytical scope of the project included:
+Agromelio aims to address these challenges through a centralized digital environment for agricultural monitoring, data visualization and field management.
 
-* Market and competitive landscape analysis.
-* Customer segmentation and identification of business needs.
-* Product positioning and value proposition.
-* Assessment of potential business applications.
-* Commercialization and product development opportunities.
+## Analytical scope
 
-Product overview
+I participated in the project as an analyst, alongside software developers and project management specialists. The team's analytical work covered the following areas:
 
-The platform addresses the challenges of managing agricultural fields through several interconnected components:
+| Area | Focus |
+| --- | --- |
+| Market research | Agricultural technology landscape |
+| Competitive analysis | Existing precision agriculture solutions |
+| Customer analysis | Target segments and business needs |
+| Product analysis | Functional capabilities and business value |
+| Product positioning | Potential applications and market opportunities |
 
-* Interactive field mapping.
-* Agricultural and meteorological data management.
-* Centralized access to field information.
-* Integration of independent application services.
+## Product architecture
 
-Project repositories
+The platform consists of interconnected application services responsible for field management, weather data, user profiles, authentication and web-based visualization.
 
-The application is organized around a microservice architecture. Its source code is maintained in the original team’s public repositories.
+| Component | Repository |
+| --- | --- |
+| Web application | [agro-agromelio-frontend](https://github.com/citec-spbu/agro-agromelio-frontend) |
+| Frontend integration | [agro-frontend-to-backend](https://github.com/citec-spbu/agro-frontend-to-backend) |
+| API gateway | [agro-api-gateway](https://github.com/citec-spbu/agro-api-gateway) |
+| Authentication | [agro-auth-service](https://github.com/citec-spbu/agro-auth-service) |
+| Field management | [agro-fields-service](https://github.com/citec-spbu/agro-fields-service) |
+| Weather data | [agro-meteo-service](https://github.com/citec-spbu/agro-meteo-service) |
+| User management | [agro-profiles-service](https://github.com/citec-spbu/agro-profiles-service) |
+| Message broker | [kafka](https://github.com/citec-spbu/kafka) |
+| Supporting materials | [agro-artefacts](https://github.com/citec-spbu/agro-artefacts) |
 
-Repository	Component
-agro-agromelio-frontend	Web application
-agro-frontend-to-backend	Frontend integration
-agro-api-gateway	API gateway
-agro-auth-service	Authentication
-agro-fields-service	Field management
-agro-meteo-service	Meteorological data
-agro-profiles-service	User profiles
-kafka	Message broker
-agro-artefacts	Supporting materials
+## Competencies
 
-⸻
+`Business Analysis` `Market Research` `Competitive Analysis` `Customer Segmentation` `Product Analysis` `Cross-functional Collaboration`
 
-This repository serves as a personal portfolio entry documenting my participation as an analyst in a collaborative software project. The original implementation and source code remain with the project team.
+---
+
+*Personal portfolio case documenting my participation as an analyst in a collaborative software project. The original software implementation belongs to the project team.*
