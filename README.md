@@ -1,35 +1,26 @@
-# Agromelio — Digital Twin for Precision Agriculture
+# Agromelio
 
-Business analysis case study | Saint Petersburg State University
+Digital twin for agricultural fields — business analysis case study.
 
-| | |
-| --- | --- |
-| Role | Analyst |
-| Domain | AgriTech / GIS |
-| Product | Web application for agricultural field management |
-| Project | Student team software development |
+**Role:** Analyst  
+**Project:** Student software development team, Saint Petersburg State University  
+**Domain:** Precision agriculture, GIS
 
-## Overview
+## About the project
 
-Agromelio combines an interactive map, field records and weather data in a web application. The intended users are farmers and agronomists who need to review field conditions before planning agricultural work.
+Agromelio is a web application that combines a field map, agricultural records and weather data. The idea is to give farmers and agronomists a single place to review field information before planning agricultural work.
 
-The project's analytical work covered the market for precision agriculture software, potential users, competing products and product positioning.
+The analytical side of the project included market research, customer segmentation and a review of competing products.
 
-## Business analysis
+[Business analysis notes](docs/business-analysis.md) — a retrospective review of the product, with examples of requirements and acceptance criteria.
 
-[Read the business analysis brief](docs/business-analysis.md)
+## Source repositories
 
-The brief examines a field-planning workflow, translates user needs into sample functional requirements and sets out how the product could be evaluated. It includes acceptance criteria, test scenarios and measurable outcomes.
-
-This is a retrospective portfolio exercise based on the public project repositories, rather than a record of individual deliverables from the original project.
-
-## Original implementation
-
-The application consists of a web frontend, an API gateway and backend services. The original source repositories belong to the [citec-spbu](https://github.com/citec-spbu) organization.
+The original application is maintained under [citec-spbu](https://github.com/citec-spbu).
 
 | Component | Repository |
 | --- | --- |
-| Web interface and map | [agro-agromelio-frontend](https://github.com/citec-spbu/agro-agromelio-frontend) |
+| Web application | [agro-agromelio-frontend](https://github.com/citec-spbu/agro-agromelio-frontend) |
 | Frontend integration | [agro-frontend-to-backend](https://github.com/citec-spbu/agro-frontend-to-backend) |
 | API gateway | [agro-api-gateway](https://github.com/citec-spbu/agro-api-gateway) |
 | Field management | [agro-fields-service](https://github.com/citec-spbu/agro-fields-service) |
@@ -37,8 +28,6 @@ The application consists of a web frontend, an API gateway and backend services.
 | Authentication | [agro-auth-service](https://github.com/citec-spbu/agro-auth-service) |
 | User profiles | [agro-profiles-service](https://github.com/citec-spbu/agro-profiles-service) |
 | Message broker | [kafka](https://github.com/citec-spbu/kafka) |
-| Supporting materials | [agro-artefacts](https://github.com/citec-spbu/agro-artefacts) |
+| Project materials | [agro-artefacts](https://github.com/citec-spbu/agro-artefacts) |
 
----
-
-Portfolio documentation only. The original software and its authorship remain with the project team.
+The software is a team project. This repository contains portfolio documentation only.
