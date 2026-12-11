@@ -27,6 +27,8 @@ The team's analytical work included:
 
 These areas describe the team's analytical work; individual deliverables are not specified.
 
+Further details: [Business analysis](docs/business-analysis.md).
+
 ## Project repositories
 
 The application is split into a frontend, an API gateway and several backend services. The original source code is available in the [citec-spbu](https://github.com/citec-spbu) organization.
