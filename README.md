@@ -1,50 +1,42 @@
-# Agromelio
+# Agromelio — Precision Agriculture Platform
 
-Digital twin for agricultural fields · Business analysis case study
+Business analysis case study of a student project at Saint Petersburg State University (SPbU).
 
-| | |
+| Project | Details |
 | --- | --- |
-| Project | Geographic information system for precision agriculture |
-| Institution | Saint Petersburg State University |
+| Domain | AgriTech, geographic information systems (GIS) |
 | Role | Analyst |
-| Team | Analysts, software developers, project manager and UX/UI designer |
+| Product | Web application for agricultural field management |
+| Team | Analysts, developers, project management and design |
 
-## Overview
+## Product
 
-Agromelio is a web application for managing agricultural fields. It combines an interactive map with field records and weather data, allowing users to work with this information in one place.
+Agromelio brings field records, maps and weather data into a single web application. The intended users are farmers and agronomists who need to review field conditions and plan agricultural work.
 
-The project was developed by a student team at SPbU. Its intended users include farmers, agronomists and agricultural enterprises.
+The main components are an interactive map, field and weather data services, and account management.
 
-## Business analysis
+## Analytical scope
 
-The business side of the project focused on how agricultural enterprises could use the platform in their daily operations and where it could offer value compared with existing solutions.
+The team's business analysis covered market research, competing products, customer needs and potential applications of the platform.
 
-The team's analytical work included:
+The [business analysis brief](docs/business-analysis.md) extends the case with a retrospective assessment of user needs, sample requirements and a product validation plan. Proposed requirements and metrics are distinguished from the original implementation and are not presented as completed project deliverables.
 
-- Research into the precision agriculture market and competing products.
-- Identification of target users and their needs.
-- Assessment of potential use cases and product positioning.
+## Software repositories
 
-These areas describe the team's analytical work; individual deliverables are not specified.
-
-Further details: [Business analysis](docs/business-analysis.md).
-
-## Project repositories
-
-The application is split into a frontend, an API gateway and several backend services. The original source code is available in the [citec-spbu](https://github.com/citec-spbu) organization.
+The original application is maintained separately under [citec-spbu](https://github.com/citec-spbu).
 
 | Component | Repository |
 | --- | --- |
-| Web interface and field map | [agro-agromelio-frontend](https://github.com/citec-spbu/agro-agromelio-frontend) |
+| Web interface and map | [agro-agromelio-frontend](https://github.com/citec-spbu/agro-agromelio-frontend) |
 | Frontend integration | [agro-frontend-to-backend](https://github.com/citec-spbu/agro-frontend-to-backend) |
 | API gateway | [agro-api-gateway](https://github.com/citec-spbu/agro-api-gateway) |
 | Field management | [agro-fields-service](https://github.com/citec-spbu/agro-fields-service) |
-| Weather data | [agro-meteo-service](https://github.com/citec-spbu/agro-meteo-service) |
+| Meteorological data | [agro-meteo-service](https://github.com/citec-spbu/agro-meteo-service) |
 | Authentication | [agro-auth-service](https://github.com/citec-spbu/agro-auth-service) |
 | User profiles | [agro-profiles-service](https://github.com/citec-spbu/agro-profiles-service) |
 | Message broker | [kafka](https://github.com/citec-spbu/kafka) |
-| Project materials | [agro-artefacts](https://github.com/citec-spbu/agro-artefacts) |
+| Supporting materials | [agro-artefacts](https://github.com/citec-spbu/agro-artefacts) |
 
 ---
 
-This repository documents the analytical side of the team project. The software itself is maintained separately in the repositories listed above.
+This portfolio repository records participation in a team project in the role of analyst. Individual deliverables are not separately attributed. The original software and its authorship remain with the project team.
