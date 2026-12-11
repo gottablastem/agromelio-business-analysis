@@ -1,29 +1,31 @@
-# Agromelio — Precision Agriculture Platform
+# Agromelio — Digital Twin for Precision Agriculture
 
-Business analysis case study of a student project at Saint Petersburg State University (SPbU).
+Business analysis case study | Saint Petersburg State University
 
-| Project | Details |
+| | |
 | --- | --- |
-| Domain | AgriTech, geographic information systems (GIS) |
 | Role | Analyst |
+| Domain | AgriTech / GIS |
 | Product | Web application for agricultural field management |
-| Team | Analysts, developers, project management and design |
+| Project | Student team software development |
 
-## Product
+## Overview
 
-Agromelio brings field records, maps and weather data into a single web application. The intended users are farmers and agronomists who need to review field conditions and plan agricultural work.
+Agromelio combines an interactive map, field records and weather data in a web application. The intended users are farmers and agronomists who need to review field conditions before planning agricultural work.
 
-The main components are an interactive map, field and weather data services, and account management.
+The project's analytical work covered the market for precision agriculture software, potential users, competing products and product positioning.
 
-## Analytical scope
+## Business analysis
 
-The team's business analysis covered market research, competing products, customer needs and potential applications of the platform.
+[Read the business analysis brief](docs/business-analysis.md)
 
-The [business analysis brief](docs/business-analysis.md) extends the case with a retrospective assessment of user needs, sample requirements and a product validation plan. Proposed requirements and metrics are distinguished from the original implementation and are not presented as completed project deliverables.
+The brief examines a field-planning workflow, translates user needs into sample functional requirements and sets out how the product could be evaluated. It includes acceptance criteria, test scenarios and measurable outcomes.
 
-## Software repositories
+This is a retrospective portfolio exercise based on the public project repositories, rather than a record of individual deliverables from the original project.
 
-The original application is maintained separately under [citec-spbu](https://github.com/citec-spbu).
+## Original implementation
+
+The application consists of a web frontend, an API gateway and backend services. The original source repositories belong to the [citec-spbu](https://github.com/citec-spbu) organization.
 
 | Component | Repository |
 | --- | --- |
@@ -31,7 +33,7 @@ The original application is maintained separately under [citec-spbu](https://git
 | Frontend integration | [agro-frontend-to-backend](https://github.com/citec-spbu/agro-frontend-to-backend) |
 | API gateway | [agro-api-gateway](https://github.com/citec-spbu/agro-api-gateway) |
 | Field management | [agro-fields-service](https://github.com/citec-spbu/agro-fields-service) |
-| Meteorological data | [agro-meteo-service](https://github.com/citec-spbu/agro-meteo-service) |
+| Weather data | [agro-meteo-service](https://github.com/citec-spbu/agro-meteo-service) |
 | Authentication | [agro-auth-service](https://github.com/citec-spbu/agro-auth-service) |
 | User profiles | [agro-profiles-service](https://github.com/citec-spbu/agro-profiles-service) |
 | Message broker | [kafka](https://github.com/citec-spbu/kafka) |
@@ -39,4 +41,4 @@ The original application is maintained separately under [citec-spbu](https://git
 
 ---
 
-This portfolio repository records participation in a team project in the role of analyst. Individual deliverables are not separately attributed. The original software and its authorship remain with the project team.
+Portfolio documentation only. The original software and its authorship remain with the project team.
