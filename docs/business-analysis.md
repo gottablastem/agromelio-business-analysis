@@ -1,74 +1,53 @@
-# Business analysis brief
+# Business analysis notes
 
-**Scope:** field monitoring and planning  
-**Basis:** the public software repositories listed in the [project overview](../README.md).
+A retrospective review of Agromelio based on its public [software repositories](../README.md#source-repositories). The requirements below are examples prepared for the portfolio, not the original project specifications.
 
-The workflow, requirements and test scenarios in this brief were developed retrospectively for the portfolio. They are illustrative, not the original team's specifications or test results.
+## Use case: preparing field work
 
-## 1. User needs
+Before scheduling work on a field, an agronomist needs to locate it, review the field record and check the weather. If those details are kept in separate tools, staff have to match the information manually.
 
-| User | Task | Business need |
-| --- | --- | --- |
-| Farm operator | Review field records before scheduling work | Find relevant information without switching between tools |
-| Agronomist | Check field location and weather conditions | Assess the context in which work is planned |
-| Agricultural enterprise manager | Coordinate activities across fields | Maintain a consistent overview of the fields under management |
-
-## 2. Field-planning workflow
-
-Consider an agronomist preparing for work on a registered field. The immediate task is to locate the field, review its record and check the available weather information. If the record is incomplete or weather data are outdated, that limitation needs to be visible before a decision is made.
+Agromelio brings these functions together. For a farmer, the main benefit would be faster access to field information. For a larger agricultural enterprise, the same approach could help staff keep track of several fields.
 
 ```mermaid
 flowchart TD
-    A[Select field] --> B[Review field record]
-    B --> C[Check weather data]
-    C --> D{Information sufficient?}
-    D -->|Yes| E[Proceed with planning]
-    D -->|No| F[Obtain missing information]
-    F --> B
+    A[Select a field] --> B[Review field record]
+    B --> C[Check weather]
+    C --> D{Enough information?}
+    D -->|Yes| E[Plan field work]
+    D -->|No| F[Check missing or outdated data]
 ```
 
-This is a proposed user workflow, not a diagram of the deployed system. The application supports decision-making; agronomic decisions remain with the user.
+## Requirements
 
-## 3. Functional requirements
+The first priority is to ensure that the map, field record and weather information refer to the same field. An incomplete record should not be mistaken for a complete one.
 
-| ID | Requirement | Acceptance criteria | Related public component |
-| --- | --- | --- | --- |
-| FR-01 | Locate a registered field on the map. | Selecting an available field displays its location. If no location is available, the interface indicates this. | [Frontend](https://github.com/citec-spbu/agro-agromelio-frontend) |
-| FR-02 | Retrieve the record for a selected field. | The displayed record corresponds to the selected field. A missing record is reported rather than replaced with another field's data. | [Field service](https://github.com/citec-spbu/agro-fields-service) |
-| FR-03 | Display relevant weather information. | The location and observation time are visible. Missing or outdated observations are distinguishable from current data. | [Weather service](https://github.com/citec-spbu/agro-meteo-service) |
-| FR-04 | Restrict access to protected functions. | Authorized users can access the functions available to them; unauthorized requests are rejected. | [Authentication](https://github.com/citec-spbu/agro-auth-service), [profiles](https://github.com/citec-spbu/agro-profiles-service) |
+| ID | Requirement | Acceptance criteria |
+| --- | --- | --- |
+| FR-01 | Locate a registered field. | Selecting a field displays its location on the map. |
+| FR-02 | Retrieve the associated field record. | The record belongs to the selected field. If no record exists, this is indicated. |
+| FR-03 | Display relevant weather data. | The location and observation time are visible. Missing or outdated data are identified. |
+| FR-04 | Restrict access to protected functions. | Unauthenticated requests are rejected. |
 
-The component links establish technical context. They do not certify that the proposed acceptance criteria are implemented.
+These requirements relate to the public frontend, field, weather and authentication services. Implementation of the acceptance criteria has not been verified.
 
-## 4. Test scenarios
+## Validation
 
-The following cases use fictitious fields and sample weather records. All tests are proposed; none are reported as executed.
+A practical test would use two fictional fields with different records. Selecting either field should display the correct location and record. A separate scenario should cover missing field information and outdated weather observations.
 
-| Test | Requirement | Scenario | Expected result |
-| --- | --- | --- | --- |
-| TC-01 | FR-01, FR-02 | Select Field A from a dataset containing Field A and Field B. | The map and record both refer to Field A. |
-| TC-02 | FR-02 | Select a field with no available record. | The absence of the record is clearly indicated. |
-| TC-03 | FR-03 | Open a field with an outdated weather observation. | The observation time and outdated status are visible. |
-| TC-04 | FR-04 | Request a protected function without authentication in a test environment. | Access is denied. |
-
-## 5. Product validation
-
-A useful first study would compare the same field-planning task using existing tools and the proposed platform. Participants would work with equivalent synthetic datasets and receive the same task instructions.
+To assess the business value, the same planning task could be performed using existing tools and Agromelio. Three measures would be sufficient for an initial comparison:
 
 | Metric | Measurement |
 | --- | --- |
-| Task completion rate | Completed tasks / attempted tasks |
-| Task duration | Median elapsed time per completed task |
-| Record accuracy | Correctly identified records / records checked |
-| Data completeness | Required data items present / required data items expected |
-| Perceived usefulness | Short post-task rating and user feedback |
+| Task completion | Completed tasks / attempted tasks |
+| Task duration | Median time per completed task |
+| Record accuracy | Correct records retrieved / records checked |
 
-A baseline should be established before setting targets. Task duration is meaningful only if record accuracy and completion rates are maintained.
+A reduction in task duration would only be meaningful if completion and accuracy were maintained.
 
-## 6. Market and commercial assessment
+## Market considerations
 
-A competitive review should compare field mapping, weather coverage, usability, integration with existing workflows and total cost of adoption. The main question is whether bringing field and weather information together makes routine planning easier than the user's current approach.
+For a competitive review, the relevant criteria are field mapping, weather coverage, ease of use, compatibility with existing tools and cost of adoption. The importance of each criterion depends on the type and size of the farm.
 
-Customer interviews could establish how frequently this task occurs, which tools are already used and what prevents adoption of an alternative. Evidence of recurring demand would be needed before assessing a commercial model.
+The next step would be to establish how often users perform the planning task and whether their current tools already meet their needs. Without that information, a commercial case would be premature.
 
-No internal pricing, financial projections, customer records or measured business outcomes are included in this case study.
+No user tests or financial results are claimed in this review.
